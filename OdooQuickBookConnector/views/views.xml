@@ -30,9 +30,7 @@
                 <page string="Quickbooks Settings" name="quickbooks_settings">
                     <group>
                         <group>
-                            <field name="access_token"/>
-                            <field name="refresh_token" invisible="1"/>
-                            <field name="quickbook_realm_id" readonly="1"/>
+                                                                                    <field name="quickbook_realm_id" readonly="1"/>
                         </group>
                         <group>
                             <field name="expires_in" invisible="1"/>

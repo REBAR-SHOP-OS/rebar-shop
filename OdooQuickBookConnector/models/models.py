@@ -11,8 +11,8 @@ _image_dataurl = re.compile(r'(data:image/[a-z]+?);base64,([a-z0-9+/]{3,}=*)([\'
 class UsersSetting(models.Model):
     _inherit = 'res.users'
 
-    access_token = fields.Char('Access Token', readonly=False)
-    refresh_token = fields.Char('Refresh Token', readonly=False)
+    access_token = fields.Char('Access Token', readonly=False, groups="base.group_system")
+    refresh_token = fields.Char('Refresh Token', readonly=False, groups="base.group_system")
     expires_in = fields.Char('Expires IN', readonly=False)
     quickbook_realm_id = fields.Char('Realm ID')
     select_url = fields.Selection([
