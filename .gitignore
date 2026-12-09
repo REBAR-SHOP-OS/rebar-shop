@@ -8,3 +8,9 @@ node_modules/
 dist/
 *.pyc
 .trash/
+
+# Agent working material and runtime logs — never in the repo (it is public)
+memory/
+DREAMS.md
+project-management/
+OdooQuickBookConnector/logs/
