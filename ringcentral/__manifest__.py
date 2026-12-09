@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     "name": "Odoo RingCentral Integration",
-    "version": "1.1",
+    "version": "17.0.1.1",
     "license": "LGPL-3",
     "category": "Customer Relationship Management",
     "summary": "Connector application for RingCentral integration",

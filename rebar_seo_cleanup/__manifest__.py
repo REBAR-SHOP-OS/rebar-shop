@@ -1,6 +1,6 @@
 {
     "name": "Rebar SEO Cleanup",
-    "version": "18.0.1.0.0",
+    "version": "17.0.1.0.0",
     "category": "Website",
     "summary": "Keep the Odoo public website out of Google indexing",
     "author": "Rebar Shop Development Team",

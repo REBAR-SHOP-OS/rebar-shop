@@ -3,7 +3,7 @@
     "name": "Sale Subscription - Order Log Fix",
     "category": "Sales/Subscription",
     "license": "LGPL-3",
-    "version": "1.0.0",
+    "version": "17.0.1.0.0",
     "summary": """Defensive fix for sale.order.log foreign key violations during demo data generation""",
     "description": """
         This module patches the sale.order.log model from Odoo Enterprise's
