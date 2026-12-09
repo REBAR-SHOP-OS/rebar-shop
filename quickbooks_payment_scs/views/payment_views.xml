@@ -9,15 +9,7 @@
             <group name="provider_credentials" position='inside'>
                 <group invisible="code != 'qbpayments'">
                     <field name="client_id" string="Client ID" />
-                    <field
-                        name="client_secret"
-                        password="True"
-                        string="Client Secret"
-                    />
-                    <field name="auth_code" string="Authorization Code" />
                     <field name="realm_id" string="Realm ID" />
-                    <field name="access_token" string="Access Token" />
-                    <field name="refresh_token" string="Refresh Token" />
 
                     <a
                         colspan="2"

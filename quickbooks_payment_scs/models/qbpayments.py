@@ -25,11 +25,11 @@ class PaymentProvider(models.Model):
         ondelete={"qbpayments": "set default"},
     )
     client_id = fields.Char(required_if_provider="qbpayments")
-    client_secret = fields.Char(required_if_provider="qbpayments")
-    auth_code = fields.Char(required_if_provider="qbpayments")
+    client_secret = fields.Char(required_if_provider="qbpayments", groups="base.group_system")
+    auth_code = fields.Char(required_if_provider="qbpayments", groups="base.group_system")
     realm_id = fields.Char(required_if_provider="qbpayments")
-    access_token = fields.Char(required_if_provider="qbpayments")
-    refresh_token = fields.Char(required_if_provider="qbpayments")
+    access_token = fields.Char(required_if_provider="qbpayments", groups="base.group_system")
+    refresh_token = fields.Char(required_if_provider="qbpayments", groups="base.group_system")
 
     @api.model
     def _quickbooks_payments_get_api_url(self):
