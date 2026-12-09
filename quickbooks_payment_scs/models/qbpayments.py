@@ -114,7 +114,15 @@ class PaymentProvider(models.Model):
             )
 
         token_data = response.json()
-        _logger.info("Received Updated Token Data: %s", pprint.pformat(token_data))
+        # Never log token values: access/refresh tokens in
+        # server logs are readable by anyone with log access.
+        # Log only the non-secret metadata of the response.
+        _logger.info(
+            "Received updated QuickBooks token (type=%s, expires_in=%s, fields=%s)",
+            token_data.get("token_type"),
+            token_data.get("expires_in"),
+            sorted(token_data.keys()),
+        )
         self.sudo().write(
             {
                 "access_token": token_data.get("access_token"),
