@@ -510,6 +510,8 @@ class QuickbookSetting(models.TransientModel):
     to_date = fields.Date(string='To Date')
     date_filter = fields.Boolean("Date Filter", config_parameter="odoo_quickbook.date_filter")
     webhook_check = fields.Boolean("Webhook Check")
+    webhook_verifier_token = fields.Char("Webhook Verifier Token",
+                                         config_parameter="odoo_quickbook.webhook_verifier_token")
     select_url = fields.Selection([
         ('https://sandbox-quickbooks.api.intuit.com/', 'https://sandbox-quickbooks.api.intuit.com/'),
         ('https://quickbooks.api.intuit.com/', 'https://quickbooks.api.intuit.com/')], string='Select Account',
