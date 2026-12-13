@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Humans allowed to stamp a quote or invoice as APPROVED. Sattar assigns members. -->
+    <record id="group_send_approver" model="res.groups">
+        <field name="name">Send Approver (human)</field>
+        <field name="comment">May place the APPROVED stamp that unlocks quote and invoice email sends.</field>
+    </record>
+    <!-- Agent / API logins. Members can never stamp and can never send. -->
+    <record id="group_send_agent" model="res.groups">
+        <field name="name">Send Agent (blocked from stamping and sending)</field>
+        <field name="comment">Put every agent or integration login here.</field>
+    </record>
+</odoo>
