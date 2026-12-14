@@ -69,10 +69,44 @@ class SendStampMixin(models.AbstractModel):
             rec.message_post(body=_("APPROVED stamp cleared by %(user)s.", user=self.env.user.name))
         return True
 
+    # A recorded NO-BID / HOLD ruling on the CRM lead blocks outright,
+    # stamps or not (T-Q3 spec point 5, the S05375 class). "Recorded"
+    # means Odoo data on the lead itself: the lead was set lost
+    # (action_set_lost leaves active = False) or it carries a NO-BID /
+    # HOLD tag. A chatter opinion is not a ruling and does not block.
+    _LEAD_BLOCK_TAGS = {"no-bid", "no bid", "nobid", "hold"}
+
+    def _send_stamp_leads(self):
+        """The CRM leads this document answers to (empty when none)."""
+        self.ensure_one()
+        if self._name == "sale.order" and "opportunity_id" in self._fields:
+            return self.opportunity_id
+        if self._name == "account.move":
+            orders = self.line_ids.sale_line_ids.order_id
+            if orders and "opportunity_id" in orders._fields:
+                return orders.opportunity_id
+        return self.env["crm.lead"]
+
+    def _send_stamp_lead_block_reason(self):
+        for lead in self._send_stamp_leads():
+            if not lead.active:
+                return _("lead %(lead)s is recorded LOST (NO-BID/HOLD ruling)", lead=lead.display_name)
+            tags = {tag.name.strip().lower() for tag in lead.tag_ids}
+            hit = tags & self._LEAD_BLOCK_TAGS
+            if hit:
+                return _(
+                    "lead %(lead)s carries a %(tag)s ruling (NO-BID/HOLD)",
+                    lead=lead.display_name, tag=sorted(hit)[0].upper(),
+                )
+        return ""
+
     def _send_stamp_blocked_reason(self, sender=None):
         """Return why this record may not be emailed now, or "" if it may."""
         self.ensure_one()
         sender = sender or self.env.user
+        lead_reason = self._send_stamp_lead_block_reason()
+        if lead_reason:
+            return lead_reason
         if sender.has_group(AGENT_GROUP):
             return _("agent logins can never send; a send is a human act")
         if not self.send_stamp_user_id:
