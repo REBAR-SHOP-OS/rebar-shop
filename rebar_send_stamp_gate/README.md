@@ -69,3 +69,18 @@ button, that road must call `_send_stamp_check()` too.
 
 **Rollback.** Uninstall the module, or revert the merge commit. The stamp fields are
 added columns only; no existing data is changed.
+
+**Two stamps (v3, Sattar's ruling Dec 15 2026).** A send now needs BOTH stamps,
+from two different people:
+1. **QC stamp** — a human in **QC Approver (human)** (Ben's seat) clicks
+   **QC APPROVE quantities**. It binds to a fingerprint of the document lines
+   (product, quantity, unit price): change any line and the QC stamp stops
+   counting.
+2. **Send stamp** — a human in **Send Approver (human)** clicks **APPROVE to
+   send**. It can only be placed while a valid QC stamp stands, and never by
+   the person who placed the QC stamp. It binds to the total, as before.
+
+One stamp alone never releases a send. Clearing the QC stamp clears the send
+stamp with it (the sender approved THOSE quantities); clearing the send stamp
+leaves the QC stamp standing. Rollout adds one step: put the QC human (Ben)
+in **QC Approver (human)**.
