@@ -5,6 +5,12 @@
         <field name="name">Send Approver (human)</field>
         <field name="comment">May place the APPROVED stamp that unlocks quote and invoice email sends.</field>
     </record>
+    <!-- Humans allowed to place the QC stamp (quantities checked; Ben's seat).
+         The QC stamp is the FIRST of the two stamps; it never unlocks a send alone. -->
+    <record id="group_qc_approver" model="res.groups">
+        <field name="name">QC Approver (human)</field>
+        <field name="comment">May place the QC stamp (quantities checked). A send needs this stamp AND the Send Approver stamp, from two different people.</field>
+    </record>
     <!-- Agent / API logins. Members can never stamp and can never send. -->
     <record id="group_send_agent" model="res.groups">
         <field name="name">Send Agent (blocked from stamping and sending)</field>

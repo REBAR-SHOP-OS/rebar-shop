@@ -32,12 +32,28 @@ never send, even a stamped record ("a send is a human's act only", Sattar, Dec 1
 | Quote composer send | `sale.order.message_post` when `mark_so_as_sent` is set |
 | Invoice Send & Print with email ticked | `account.move.send.action_send_and_print`, `_process_send_and_print` |
 | Invoice batch send (cron) | `_process_send_and_print` with no wizard: drop and log |
+| Portal **Share** wizard (customer gets a live link to the quote or invoice by email) | `portal.share.action_send_mail`, checked before `_send_public_link` / `_send_signup_link` run |
 
 Printing or downloading without sending is not gated.
 
+**NO-BID / HOLD override (v2).** Before the stamp is even considered, the gate
+reads the CRM lead the document answers to (a quote's own opportunity; an
+invoice's, through its origin order). A recorded ruling blocks the send
+outright, stamps or not: the lead was set lost (`action_set_lost` leaves it
+inactive), or it carries a `NO-BID` / `HOLD` tag. "Recorded" means that data on
+the lead — a chatter opinion is not a ruling and does not block. This is the
+S05375 class from the T-Q3 spec (point 5), which v1 did not implement.
+
+**Shop drawings.** There is no shop-drawing model or drawing-specific send
+road in this repository (searched, Dec 14). Drawings leave Odoo as attachments
+on the sale order, through the same roads above — and every one of those roads
+is gated, attachment or not. If drawings ever get their own model or send
+button, that road must call `_send_stamp_check()` too.
+
 **Roads NOT closed (known limits)**
 - A raw `message_post` or `mail.template.send_mail` call over RPC, or any send that
-  bypasses the screens above.
+  bypasses the screens above. (The portal Share wizard was on this list in v1;
+  v2 closes it.)
 - The automatic order-confirmation mail on confirm, and portal signature or payment
   mails.
 - An agent working under a human's own login (for example Neel's or Saurabh's) looks
@@ -53,3 +69,18 @@ Printing or downloading without sending is not gated.
 
 **Rollback.** Uninstall the module, or revert the merge commit. The stamp fields are
 added columns only; no existing data is changed.
+
+**Two stamps (v3, Sattar's ruling Dec 15 2026).** A send now needs BOTH stamps,
+from two different people:
+1. **QC stamp** — a human in **QC Approver (human)** (Ben's seat) clicks
+   **QC APPROVE quantities**. It binds to a fingerprint of the document lines
+   (product, quantity, unit price): change any line and the QC stamp stops
+   counting.
+2. **Send stamp** — a human in **Send Approver (human)** clicks **APPROVE to
+   send**. It can only be placed while a valid QC stamp stands, and never by
+   the person who placed the QC stamp. It binds to the total, as before.
+
+One stamp alone never releases a send. Clearing the QC stamp clears the send
+stamp with it (the sender approved THOSE quantities); clearing the send stamp
+leaves the QC stamp standing. Rollout adds one step: put the QC human (Ben)
+in **QC Approver (human)**.

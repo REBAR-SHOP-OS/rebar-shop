@@ -6,12 +6,19 @@
         <field name="inherit_id" ref="sale.view_order_form"/>
         <field name="arch" type="xml">
             <xpath expr="//form/header" position="inside">
+                <button name="action_qc_stamp_approve" type="object" string="QC APPROVE quantities"
+                        groups="rebar_send_stamp_gate.group_qc_approver" invisible="qc_stamp_valid"/>
+                <button name="action_qc_stamp_clear" type="object" string="Clear QC stamp"
+                        groups="rebar_send_stamp_gate.group_qc_approver" invisible="not qc_stamp_user_id"/>
                 <button name="action_send_stamp_approve" type="object" string="APPROVE to send"
                         groups="rebar_send_stamp_gate.group_send_approver" invisible="send_stamp_valid"/>
                 <button name="action_send_stamp_clear" type="object" string="Clear stamp"
                         groups="rebar_send_stamp_gate.group_send_approver" invisible="not send_stamp_user_id"/>
             </xpath>
             <xpath expr="//field[@name='payment_term_id']" position="after">
+                <field name="qc_stamp_valid" invisible="1"/>
+                <field name="qc_stamp_user_id"/>
+                <field name="qc_stamp_at"/>
                 <field name="send_stamp_valid" invisible="1"/>
                 <field name="send_stamp_user_id"/>
                 <field name="send_stamp_at"/>
@@ -26,6 +33,11 @@
         <field name="inherit_id" ref="account.view_move_form"/>
         <field name="arch" type="xml">
             <xpath expr="//form/header" position="inside">
+                <button name="action_qc_stamp_approve" type="object" string="QC APPROVE quantities"
+                        groups="rebar_send_stamp_gate.group_qc_approver"
+                        invisible="qc_stamp_valid or move_type not in ('out_invoice', 'out_refund')"/>
+                <button name="action_qc_stamp_clear" type="object" string="Clear QC stamp"
+                        groups="rebar_send_stamp_gate.group_qc_approver" invisible="not qc_stamp_user_id"/>
                 <button name="action_send_stamp_approve" type="object" string="APPROVE to send"
                         groups="rebar_send_stamp_gate.group_send_approver"
                         invisible="send_stamp_valid or move_type not in ('out_invoice', 'out_refund')"/>
@@ -33,6 +45,9 @@
                         groups="rebar_send_stamp_gate.group_send_approver" invisible="not send_stamp_user_id"/>
             </xpath>
             <xpath expr="//field[@name='invoice_date']" position="after">
+                <field name="qc_stamp_valid" invisible="1"/>
+                <field name="qc_stamp_user_id" invisible="move_type not in ('out_invoice', 'out_refund')"/>
+                <field name="qc_stamp_at" invisible="move_type not in ('out_invoice', 'out_refund')"/>
                 <field name="send_stamp_valid" invisible="1"/>
                 <field name="send_stamp_user_id" invisible="move_type not in ('out_invoice', 'out_refund')"/>
                 <field name="send_stamp_at" invisible="move_type not in ('out_invoice', 'out_refund')"/>
